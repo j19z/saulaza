@@ -18,8 +18,20 @@ function nowIso() {
 }
 
 export function makeId(prefix: string) {
+  if (prefix === "p") {
+    return globalThis.crypto?.randomUUID?.() ?? fallbackUuid();
+  }
+
   const random = Math.random().toString(36).slice(2, 8);
   return `${prefix}_${random}_${Date.now().toString(36)}`;
+}
+
+function fallbackUuid() {
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (char) => {
+    const value = Math.floor(Math.random() * 16);
+    const variant = char === "x" ? value : (value & 0x3) | 0x8;
+    return variant.toString(16);
+  });
 }
 
 export function normalizeCode(code: string) {
@@ -116,9 +128,9 @@ export function makeQuiniela(name: string, code = makeGroupCode(name)): Quiniela
 }
 
 export function createDefaultState(): AppState {
-  const juan = demoParticipant("p_juan", "Juanjo", true);
-  const maria = demoParticipant("p_maria", "Maria", true);
-  const sebas = demoParticipant("p_sebas", "Sebas", false);
+  const juan = demoParticipant("00000000-0000-4000-8000-000000000001", "Juanjo", true);
+  const maria = demoParticipant("00000000-0000-4000-8000-000000000002", "Maria", true);
+  const sebas = demoParticipant("00000000-0000-4000-8000-000000000003", "Sebas", false);
   const demo = makeQuiniela("Polla Saulaza 2026", "SAULAZA");
   demo.quiniela.adminToken = "admin-demo";
   demo.participants = [juan, maria, sebas];
