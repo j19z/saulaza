@@ -30,6 +30,14 @@ create table if not exists participant_sessions (
   created_at timestamptz not null default now()
 );
 
+create table if not exists score_rules (
+  quiniela_id uuid primary key references quinielas(id) on delete cascade,
+  outcome_points integer not null default 6,
+  exact_goals_per_team integer not null default 3,
+  buy_in numeric(10,2) not null default 25,
+  updated_at timestamptz not null default now()
+);
+
 create table if not exists teams (
   id text primary key,
   name text not null,
@@ -103,3 +111,4 @@ create unique index if not exists participants_quiniela_name_unique_idx on parti
 create index if not exists predictions_participant_id_idx on predictions(participant_id);
 create index if not exists predictions_quiniela_match_idx on predictions(quiniela_id, match_id);
 create index if not exists match_results_quiniela_id_idx on match_results(quiniela_id);
+create index if not exists score_rules_updated_at_idx on score_rules(updated_at);
