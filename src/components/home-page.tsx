@@ -101,7 +101,7 @@ export function HomePage() {
                     value={name}
                     onChange={(event) => setName(event.target.value)}
                     className="h-12 rounded-lg border border-black/15 bg-[#fbfaf5] px-3 outline-none focus:border-[#0b5d3d]"
-                    placeholder="Ej. Juan Lazo"
+                    placeholder="Ej. Nombre Apellido"
                   />
                 </label>
                 {error ? <p className="text-sm font-semibold text-[#b1422f]">{error}</p> : null}
