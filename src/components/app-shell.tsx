@@ -1,5 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
 import { BarChart3, Shield, Trophy, Users } from "lucide-react";
+import { WORLD_CUP_LOGO_WORDMARK } from "@/lib/world-cup-assets";
 import { cn } from "@/lib/utils";
 
 type AppShellProps = {
@@ -16,8 +18,14 @@ export function AppShell({ code, title = "Polla Saulaza 2026", children, classNa
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link href="/" className="flex items-center gap-3">
-              <span className="grid size-10 place-items-center rounded-lg bg-[#0b5d3d] text-lg font-black text-white">
-                S
+              <span className="relative flex h-11 w-24 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-black/10 bg-white px-2 shadow-sm">
+                <Image
+                  src={WORLD_CUP_LOGO_WORDMARK.imageUrl}
+                  alt={WORLD_CUP_LOGO_WORDMARK.alt}
+                  width={192}
+                  height={85}
+                  className="h-auto w-full object-contain"
+                />
               </span>
               <span>
                 <span className="block text-sm font-semibold uppercase tracking-[0.24em] text-[#b1422f]">
